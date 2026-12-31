@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>300 day climb</title>
+<meta name="description" content="Track 300 workout days in 2027 as a mountain climb.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="300 climb">
+<meta name="theme-color" content="#1c5d5c"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Nunito Sans";src:url(nunito.woff2) format("woff2");font-weight:200 1000}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}button,a{touch-action:manipulation}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10232b);--ink:light-dark(#142c33,#eef6f4);--soft:light-dark(#4b646b,#a9c2c4);--line:light-dark(#c9d9d9,#35505a);--field:light-dark(#fff,#18313a);--sky1:light-dark(#74cbd0,#101d3f);--sky2:light-dark(#fbeccb,#4d5a92);--far:light-dark(#a9cfd3,#33437a);--mt:light-dark(#5a5f94,#3a4275);--shade:light-dark(#474a7c,#2a3060);--snow:light-dark(#fff,#dfe6ff);--snow2:light-dark(#d5def3,#a9b5e0);--hill:light-dark(#2b7a74,#175055);--hill2:light-dark(#1c5d5c,#0f3b42);--sun:light-dark(#fff6d6,#f4f0dc);--hot:#ff6a45;--hotink:#26110b;--deep:light-dark(#1c5d5c,#0f3b42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,button{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(22px,3.4vw,36px);margin:0}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 6px}h3{font-size:19px;margin:0}
+p{margin:0}
+button,input,textarea{font-size:16px;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.tabs{display:flex;gap:6px;background:var(--deep);padding:calc(6px + env(safe-area-inset-top,0px)) max(10px,2vw) 6px;position:sticky;top:0;z-index:5}.hint{background:#ffd257;color:#26110b;padding:14px max(16px,3vw)}.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.tools button{border:2px solid var(--line);border-radius:14px;padding:0 18px;background:var(--field)}.tabs a{color:#fff;font:600 17px Fredoka,sans-serif;text-decoration:none;padding:10px 18px;border-radius:12px;min-height:44px}.tabs a[aria-current=page]{background:var(--hot);color:var(--hotink)}
+[hidden]{display:none!important}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,80px);align-items:end}.huge{font:600 clamp(64px,12vw,132px)/.95 Fredoka,sans-serif}
+.track{position:relative;height:30px;border-radius:15px;background:#ffffff30;margin:34px 0 8px}.track i{display:block;height:100%;border-radius:15px;background:var(--hot);min-width:0}.track u{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;border-radius:2px;background:#ffd257}
+.types{display:grid;gap:4px;margin-top:20px}.types div{display:grid;grid-template-columns:70px 130px minmax(0,1fr) 120px;gap:14px;align-items:center;min-height:52px}.types b{font:600 36px/1 Fredoka,sans-serif}.types i{height:24px;border-radius:8px;background:light-dark(#2b7a74,#4fb3aa)}.types span{overflow-wrap:anywhere;font-weight:700}.types em{font-style:normal;color:var(--soft);font-size:15px;text-align:end}.types .z b{color:var(--soft)}
+.rest{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;align-self:center}.rest i{aspect-ratio:1;border-radius:50%;background:var(--sun);box-shadow:inset -5px -4px 0 #e8c65a;max-width:44px}.rest i.u{background:none;box-shadow:inset 0 0 0 2px currentColor;opacity:.4}
+.top{display:grid}
+.scene{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 75%);overflow:hidden;display:flex;align-items:flex-end}
+.scene svg{display:block;width:100%}
+.say{position:absolute;z-index:1;top:clamp(14px,3vw,32px);left:max(16px,3vw);color:light-dark(#0f2b33,#fff)}
+.say .big{font-size:clamp(50px,10vw,104px);line-height:.95}.say p{font-weight:700}
+.panel{padding:24px max(16px,3vw);display:grid;gap:16px;align-content:center}
+.sky-gap{height:clamp(56px,8vw,90px)}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 15px "Nunito Sans",sans-serif;border:2px solid var(--line);border-radius:22px;padding:0 14px;background:var(--field)}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+input[type=text],input[type=date],input[type=number],input[type=search],textarea{background:var(--field);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;font-family:inherit;width:100%}
+textarea{resize:vertical;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.go{background:var(--hot);color:var(--hotink);font-size:20px;border-radius:16px;min-height:58px;width:100%;box-shadow:0 5px 0 #b83a1b}
+.go:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #b83a1b}.go:disabled{background:var(--line);color:var(--ink);box-shadow:none}
+.link{text-decoration:underline;padding:0 6px;font:600 16px "Nunito Sans",sans-serif}
+.note{color:var(--soft);font-size:15px}
+.band{padding:clamp(32px,5vw,60px) max(16px,3vw)}.in{max-width:1180px;margin:auto}
+.deep{background:var(--deep);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}.stats .big{font-size:clamp(38px,5vw,60px)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:28px;max-width:560px;text-align:center}
+.week i{font-style:normal;height:44px;border-radius:12px;border:2px solid #ffffff66;display:grid;place-items:center;font-weight:700}.week i.on{background:var(--hot);border-color:var(--hot);color:var(--hotink)}.week i.now{border-color:#fff}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);margin-top:22px}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:240px}
+.bars button{display:flex;flex-direction:column;justify-content:flex-end;padding:0;font:600 13px "Nunito Sans",sans-serif;height:100%;text-align:center}
+.bars i{display:block;background:var(--line);border-radius:6px 6px 0 0;min-height:4px}.bars [aria-pressed=true] i{background:var(--hot)}.bars [aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}
+.bars b{padding-top:5px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.days span{font-size:13px;color:var(--soft)}.days button{padding:0;border-radius:12px;font:600 16px "Nunito Sans",sans-serif}
+.days .on{background:var(--hot);color:var(--hotink)}.days .now{box-shadow:inset 0 0 0 2px var(--ink)}.days button:hover:not(:disabled,.on){background:light-dark(#e4f1ef,#1f404a)}.days button:disabled{color:var(--soft);opacity:.65}
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.pals{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:22px;text-align:center}
+.pals svg{width:100%;max-width:130px}.pals .no svg{filter:brightness(0);opacity:.28}
+.friends{background:light-dark(#fbeccb,#2f3a6b)}.friends .note{color:inherit}
+
+.log{list-style:none;margin:14px 0 0;padding:0}.log li{border-top:1px solid var(--line)}.log button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;width:100%;text-align:start;padding:11px 0;font:inherit}.log span{overflow-wrap:anywhere}
+.toast{position:fixed;z-index:9;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 10px 6px 18px;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 32px);font-weight:600}.toast[hidden]{display:none}
+.bit{position:absolute;width:10px;height:14px;z-index:2;pointer-events:none;animation:fall 1.5s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(600deg);opacity:0}}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(100vh,860px)}}
+@media(max-width:899px){.pals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.sum{grid-template-columns:minmax(0,1fr)}.types div{grid-template-columns:48px 92px minmax(0,1fr) 84px;gap:8px}.types b{font-size:28px}.types em{font-size:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cal{grid-template-columns:minmax(0,1fr)}.pals{grid-template-columns:repeat(3,minmax(0,1fr))}.bars{height:170px}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}}
+</style></head><body>
+<nav class="tabs" aria-label="Pages"><a href="#climb" id="t-climb">Climb</a><a href="#summary" id="t-summary">Summary</a></nav>
+<p class="hint" id="hint" hidden><b>Install this before you log anything.</b> In Safari, tap Share, then Add to Home Screen, and open it from the new icon. The installed app keeps its own separate log.</p>
+<main id="v-climb">
+<div class="top">
+<section class="scene" id="scene" aria-label="Your climb">
+<div class="say"><h1>300 day climb</h1><div class="big" id="count">0</div><p id="where">of 300 workout days</p></div>
+<svg id="art" viewBox="0 -80 720 720" role="img" aria-label="A hiker on a mountain trail with camps up to the summit at 300">
+<g id="stars" fill="#fff"></g><circle cx="620" cy="40" r="38" fill="var(--sun)"/>
+<path d="M0 420Q90 300 170 350T330 300T520 380T720 250V640H0Z" fill="var(--far)"/>
+<path d="M-60 640L190 385L262 340L330 262L372 238L480 100L560 190L590 240L650 300L790 470V640Z" fill="var(--mt)"/>
+<path d="M480 100L560 190L590 240L650 300L790 470V640H560L600 520L520 420L560 330L490 230Z" fill="var(--shade)"/>
+<path d="M480 100L372 238L405 226L425 250L455 215L478 245L490 230L515 250L540 215L570 235L590 240L560 190Z" fill="var(--snow)"/>
+<path d="M480 100L560 190L590 240L570 235L540 215L515 250L490 230Z" fill="var(--snow2)"/>
+<path d="M0 520Q120 470 260 530T520 540T720 500V640H0Z" fill="var(--hill)"/>
+<g id="trees"></g>
+<path d="M0 610Q200 570 400 606T720 590V640H0Z" fill="var(--hill2)"/>
+<path id="trail" d="M60 598C160 560 250 590 350 572S600 560 625 508S500 455 420 448S250 440 268 402S420 372 500 350S600 310 560 285S420 285 402 262S440 215 480 200S500 150 480 102" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>
+<path id="done" fill="none" stroke="var(--hot)" stroke-width="7" stroke-linecap="round"/>
+<g id="camps"></g>
+<g id="me"><ellipse cy="1" rx="17" ry="4" fill="#0004"/><path d="M-5-16L-9 0M5-16L10 0" stroke="#26313f" stroke-width="7" stroke-linecap="round"/><rect x="-21" y="-43" width="15" height="25" rx="6" fill="#ffd257"/><rect x="-11" y="-43" width="22" height="29" rx="9" fill="#ff6a45"/><path d="M6-36L17-25" stroke="#d94a28" stroke-width="7" stroke-linecap="round"/><path d="M18-38V1" stroke="#5b3a24" stroke-width="3" stroke-linecap="round"/><circle cy="-53" r="12" fill="#e9b48e"/><path d="M-13-55Q-12-70 0-70T13-55Z" fill="#fff"/><path d="M-13-55H13" stroke="#ff6a45" stroke-width="5" stroke-linecap="round"/><circle cy="-71" r="5" fill="#ff6a45"/><circle cx="5" cy="-49" r="1.8" fill="#222"/></g>
+</svg></section>
+<section class="panel" id="panel">
+<div><h2 id="ptitle">Log a workout</h2><p class="note" id="status" role="status">Opening your logbook…</p></div>
+<div><label class="lab" for="day">Day</label><input type="date" id="day" min="2027-01-01" max="2027-12-31"></div>
+<fieldset><legend>What kind of workout?</legend><div class="chips" id="acts"></div><div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="own" maxlength="24" placeholder="Add your own type" aria-label="Add your own workout type"><button type="button" class="link" id="add">Add</button></div></fieldset>
+<div class="two"><div><label class="lab" for="mins">Minutes</label><input type="number" id="mins" min="1" max="1440" inputmode="numeric" placeholder="Optional"></div>
+<fieldset><legend>Quick pick</legend><div class="chips" id="quick" style="flex-wrap:nowrap;gap:5px"></div></fieldset></div>
+<fieldset><legend>How did it feel?</legend><div class="chips" id="feel"></div></fieldset>
+<div><label class="lab" for="memo">Note</label><textarea id="memo" rows="1" maxlength="400" placeholder="Optional"></textarea></div>
+<div><button class="go" id="go" disabled>Take a step up</button><button class="link" id="del" hidden>Remove this day</button></div>
+</section></div>
+<section class="band deep"><div class="in"><h2 id="pace">Your pace</h2><p id="paceNote"></p><div class="stats" id="stats"></div><div class="week" id="week" aria-label="This week"></div>
+</div></section>
+<section class="band"><div class="in"><h2>Your year</h2><p class="note">Pick a month, then tap any day to add or change it.</p>
+<div class="cal"><div class="bars" id="bars"></div><div><div class="mh"><h3 id="mname"></h3><span id="mcount"></span></div><div class="days" id="days"></div></div></div></div></section>
+<section class="band friends"><div class="in"><h2>Trail friends</h2><p class="note">One waits at each camp and joins the mountain when you reach it.</p><div class="pals" id="pals"></div>
+<div style="max-width:560px;margin-top:26px"><label class="lab" for="peek">Peek up the trail: <span id="pk">where you are</span></label><input type="range" id="peek" min="0" max="300" value="0"><p class="note">Only a preview. It never changes your log.</p></div></div></section>
+<section class="band"><div class="in"><div><h2>Logbook</h2><label class="lab" for="find">Search</label><input type="search" id="find" placeholder="Workout type or note"><ul class="log" id="log"></ul><button class="link" id="more" hidden>Show more</button> <button class="link" id="copy">Copy everything as CSV</button></div></div></section>
+</main>
+<main id="v-summary" hidden>
+<section class="band deep"><div class="in"><div class="sum"><div><h1>Your 300 day goal</h1><div class="huge" id="sN">0</div><p id="sG"></p></div><div><div class="big" id="sP" style="font-size:clamp(34px,5vw,56px)"></div><p id="sPn" style="margin-top:8px"></p></div></div>
+<div class="track"><i id="sB"></i><u id="sM"></u></div><p id="sT"></p></div></section>
+<section class="band"><div class="in"><h2>Days by workout type</h2><p class="note">A day with two types counts once for each, and once toward 300.</p><div class="types" id="types"></div></div></section>
+<section class="band friends"><div class="in sum" style="align-items:center"><div><h2>Rest days left</h2><div class="huge" id="sR">65</div><p id="sRn"></p></div><div class="rest" id="rest" aria-hidden="true"></div></div></section>
+<section class="band"><div class="in"><h2>Back up your log</h2><p class="note">Your log lives only on this phone. Save a backup to Files or iCloud Drive now and then, and before you change phones or delete the app.</p><div class="tools"><button id="save">Save a backup</button><button id="pickf">Restore a backup</button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="note" id="bk" role="status" style="margin-top:10px"></p></div></section>
+</main>
+<div class="toast" id="toast" role="status" hidden><span id="tmsg"></span><button class="link" id="undo">Undo</button></div>
+<script src="store.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),GOAL=300,DAY=864e5,
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+ACTS=['Chest','Back','Legs','Shoulders','Arms','Core','Full body','Cardio','Mobility','Sport'],FEEL=['Easy','Solid','Tough'],
+MON=['January','February','March','April','May','June','July','August','September','October','November','December'],
+key=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,
+num=k=>Date.parse(k+'T00:00:00Z')/DAY,A=num('2027-01-01'),Z=num('2027-12-31'),
+kOf=n=>new Date(n*DAY).toISOString().slice(0,10),
+today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY},
+nice=k=>new Date(num(k)*DAY).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}),
+pl=(n,w)=>n+' '+w+(n===1?'':'s'),
+PALS=[[25,'Marmot','#b9794a','round'],[50,'Goat','#efe6d8','horn'],[100,'Fox','#ee7a35','point'],[150,'Owl','#8d6a52','tuft'],[200,'Bear','#6d4a3a','round'],[250,'Snow leopard','#c9cfdd','spot'],[300,'Yeti','#8fdcea','yeti']];
+const face=([, ,c,t])=>{const e={round:`<circle cx="17" cy="18" r="9"/><circle cx="47" cy="18" r="9"/>`,spot:`<circle cx="16" cy="18" r="9"/><circle cx="48" cy="18" r="9"/>`,point:`<path d="M9 30L11 4L30 18ZM55 30L53 4L34 18Z"/>`,tuft:`<path d="M10 28L8 7L28 16ZM54 28L56 7L36 16Z"/>`,horn:`<path d="M22 20Q20 4 8 4Q14 10 14 24ZM42 20Q44 4 56 4Q50 10 50 24Z" fill="#8a7564"/><path d="M14 28L2 32L14 38ZM50 28L62 32L50 38Z"/>`,yeti:`<path d="M12 22L5 8L22 14ZM52 22L59 8L42 14Z" fill="#fff3d0"/><path d="M8 34L2 44L10 46L8 58L20 56L32 63L44 56L56 58L54 46L62 44L56 34Z"/>`}[t],owl=t==='tuft';
+return `<g fill="${c}">${e}<ellipse cx="32" cy="36" rx="24" ry="${t==='horn'?25:22}"/></g>${owl?'<circle cx="22" cy="33" r="11" fill="#fbeed8"/><circle cx="42" cy="33" r="11" fill="#fbeed8"/><path d="M27 40H37L32 49Z" fill="#ffb52e"/>':`<ellipse cx="32" cy="${t==='yeti'?38:45}" rx="${t==='yeti'?18:13}" ry="${t==='yeti'?14:10}" fill="#fff" fill-opacity=".8"/><ellipse cx="32" cy="41" rx="4.5" ry="3" fill="#2a2024"/><path d="M26 47Q32 52 38 47" fill="none" stroke="#2a2024" stroke-width="2" stroke-linecap="round"/>`}${t==='spot'?'<g fill="#6b7288"><circle cx="24" cy="21" r="2.5"/><circle cx="32" cy="18" r="2.5"/><circle cx="40" cy="21" r="2.5"/><circle cx="13" cy="42" r="2.5"/><circle cx="51" cy="42" r="2.5"/></g>':''}<g fill="#2a2024"><circle cx="22" cy="33" r="3.4"/><circle cx="42" cy="33" r="3.4"/></g><g fill="#fff"><circle cx="23.2" cy="31.8" r="1.2"/><circle cx="43.2" cy="31.8" r="1.2"/></g>`};
+let logs={},ready=false,col=null,busy=false,f={d:'',a:[],e:''},month=0,shown=0,raf=0,peek=null,lim=12,undo=null,tm=0,firstDraw=true,lastDay=today(),mine=[];
+const types=()=>[...new Set([...ACTS,...Object.values(logs).flatMap(e=>e.a||[]),...mine,...f.a])],typeDay=a=>(a==='Legs'?'Leg':a==='Arms'?'Arm':a==='Shoulders'?'Shoulder':a)+' day',ago=n=>n===0?'today':n===1?'yesterday':n+' days ago';
+const trail=$('trail'),L=trail.getTotalLength(),pt=n=>trail.getPointAtLength(L*Math.min(n,GOAL)/GOAL);
+$('trees').innerHTML=[[30,545,1],[95,528,1.25],[150,540,.9],[205,548,1.1],[455,560,.9],[520,565,1.2],[668,535,1.35],[705,545,1]].map(([x,y,s])=>`<g transform="translate(${x} ${y})scale(${s})"><path d="M-3 0H3V12H-3Z" fill="#5b3a24"/><path d="M0-48L15-22H8L20 3H-20L-8-22H-15Z" fill="var(--hill2)"/></g>`).join('');
+const dark=()=>getComputedStyle(document.documentElement).colorScheme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+const stars=()=>$('stars').innerHTML=dark()?Array.from({length:34},(_,i)=>`<circle cx="${i*197%720}" cy="${i*83%330-75}" r="${1+i%3*.6}"/>`).join(''):'';
+stars();const tw=new MutationObserver(stars);tw.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',stars);
+let campAt=-1;
+const place=n=>{shown=n;const p=pt(n),N=Math.floor(n+.001);$('me').setAttribute('transform',`translate(${p.x} ${p.y-Math.abs(Math.sin(n*Math.PI))*14})`);
+ $('done').setAttribute('d',n>0?'M'+Array.from({length:Math.ceil(n/2)+1},(_,i)=>{const q=pt(Math.min(i*2,n));return q.x.toFixed(1)+' '+q.y.toFixed(1)}).join('L'):'');
+ const met=PALS.filter(q=>q[0]<=N).length;if(met!==campAt){campAt=met;$('camps').innerHTML=PALS.map(q=>{const c=pt(q[0]),up=q[0]===300,dx=q[0]===150?-46:up?20:0;return q[0]<=N?`<svg x="${c.x+dx-(up?0:24)}" y="${c.y-(up?52:56)}" width="50" height="50" viewBox="0 0 64 64">${face(q)}</svg>`:`<g transform="translate(${c.x} ${c.y})"><path d="M0 2V-38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M1-40H50L42-27L50-14H1Z" fill="${up?'var(--hot)':'#ffd257'}"/><text x="21" y="-20.5" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="20" fill="#26110b">${q[0]}</text></g>`}).join('')}};
+const move=to=>{cancelAnimationFrame(raf);const from=shown,t0=performance.now();if(from===to||matchMedia('(prefers-reduced-motion:reduce)').matches)return place(to);const T=Math.min(1800,600+Math.abs(to-from)*12);
+ const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T));place(p===1?to:from+(to-from)*(1-(1-p)**2));if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+const party=n=>{const r=$('scene').getBoundingClientRect(),s=$('art').getBoundingClientRect(),p=pt(n);for(let i=0;i<(PALS.some(q=>q[0]===n)?90:26);i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${s.left-r.left+p.x/720*s.width}px;top:${s.top-r.top+(p.y+40)/720*s.height}px;background:${['#ff6a45','#ffd257','#fff','#74cbd0'][i%4]};--x:${(Math.random()-.5)*340}px;--y:${Math.random()*300-170}px`;$('scene').append(b);setTimeout(()=>b.remove(),1600)}};
+const keys=()=>Object.keys(logs).sort();
+const drawForm=()=>{const has=logs[f.d],now=today();
+ $('acts').innerHTML=types().map((a,i)=>`<button type="button" id="a-${i}" aria-pressed="${f.a.includes(a)}">${esc(a)}</button>`).join('');
+ $('feel').innerHTML=FEEL.map(a=>`<button type="button" id="f-${a}" aria-pressed="${f.e===a}">${a}</button>`).join('');
+ $('day').max=now<A?'2027-12-31':kOf(Math.min(now,Z));
+ $('ptitle').textContent=has?'Edit '+nice(f.d):f.d===kOf(now)||now<A?'Log a workout':'Log '+nice(f.d);
+ $('go').textContent=busy?'Saving…':now<A?'The trail opens 1 January':has?'Save changes':f.a.length===1?'Complete '+typeDay(f.a[0]).toLowerCase():'Complete workout';
+ $('go').disabled=busy||!ready||now<A;$('del').hidden=!has||!ready};
+const load=k=>{const e=logs[k]||{};f={d:k,a:[...(e.a||[])],e:e.e||''};$('day').value=k;$('mins').value=e.m||'';$('memo').value=e.n||'';drawForm()};
+const draw=()=>{const ks=keys(),n=ks.length,now=today(),T=Math.min(now,Z),started=now>=A;
+ $('count').textContent=n;const nx=PALS.find(q=>q[0]>n);
+ $('where').textContent=n>=GOAL?'days. You reached the summit':'of 300 workout days';
+ const el=started?T-A+1:0,tl=!!logs[kOf(T)],before=started?ks.filter(k=>num(k)<T).length:0,over=now>Z,
+ missed=started?(over?365-n:el-1-before):0,rest=65-missed,left=over?0:365-el+(started&&tl?0:1)-(started?0:1),need=Math.max(0,GOAL-n),due=over?365:started?(tl?el:el-1):0,exp=GOAL*due/365,diff=Math.round(n-exp),pct=exp?Math.round((n-exp)/exp*100):0,sched=!diff||!pct?'On schedule':`${Math.abs(pct)}% ${diff>0?'ahead of':'behind'} schedule`;
+ let h,p;
+ if(!started){h=`The climb starts in ${pl(A-now,'day')}`;p='300 days in a year leaves 65 for rest. That is between 5 and 6 workouts a week.'}
+ else if(!need){h='300 reached';p='The summit is yours. Every extra day still counts in your total.'}
+ else if(over){h=`${n} days climbed in 2027`;p='The year is complete. Your logbook stays here.'}
+ else if(need>left){h='Keep climbing';p=`300 is now out of reach, but ${n+left} is still possible this year.`}
+ else{h=sched;p=`Average ${(need/left*7).toFixed(1)} workouts a week from here to finish on time.`+(nx?` ${pl(nx[0]-n,'more day')} to meet the ${nx[1].toLowerCase()}.`:'').replace('more days day','more days')}
+ $('pace').textContent=h;$('paceNote').textContent=p;
+ let cur=0,best=0,run=0,pv=0;for(const k of ks){const x=num(k);run=x===pv+1?run+1:1;pv=x;best=Math.max(best,run)}
+ for(let x=tl?T:T-1;logs[kOf(x)];x--)cur++;
+ const mins=ks.reduce((s,k)=>s+(+logs[k].m||0),0);
+ $('stats').innerHTML=[[Math.max(0,rest),'rest days left'],[cur,'day streak'],[best,'longest streak'],[mins<600?+(mins/60).toFixed(1):Math.round(mins/60),'hours moved']].map(([a,b])=>`<div><div class="big">${a}</div>${b}</div>`).join('');
+ const mon=now-((now+3)%7);$('week').innerHTML=['M','T','W','T','F','S','S'].map((d,i)=>`<i class="${logs[kOf(mon+i)]?'on':''} ${mon+i===now?'now':''}">${d}</i>`).join('');
+ const per=MON.map((_,m)=>ks.filter(k=>+k.slice(5,7)===m+1).length);
+ $('bars').innerHTML=MON.map((m,i)=>`<button id="m-${i}" aria-pressed="${i===month}" aria-label="${m}, ${pl(per[i],'workout')}">${per[i]||''}<i style="height:${per[i]/31*82}%"></i><b>${m[0]}</b></button>`).join('');
+ const len=new Date(Date.UTC(2027,month+1,0)).getUTCDate(),off=(num(key(month,1))+3)%7;
+ $('mname').textContent=MON[month];$('mcount').textContent=`${per[month]} of ${len} days`;
+ $('days').innerHTML=['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(off)+Array.from({length:len},(_,i)=>{const k=key(month,i+1),x=num(k);return `<button data-k="${k}" class="${logs[k]?'on':''} ${x===now?'now':''}" ${x>now||!ready?'disabled':''} aria-label="${nice(k)}${logs[k]?', logged':''}">${i+1}</button>`}).join('');
+ $('pals').innerHTML=PALS.map(q=>`<div class="${n>=q[0]?'':'no'}"><svg viewBox="0 0 64 64" aria-hidden="true">${face(q)}</svg><h3>${n>=q[0]?q[1]:'Day '+q[0]}</h3>${n>=q[0]?'Day '+q[0]:pl(q[0]-n,'day')+' to go'}</div>`).join('');
+ const by={},at={};ks.forEach(k=>(logs[k].a||[]).forEach(a=>{by[a]=(by[a]||0)+1;at[a]=num(k)}));const ty=types().filter(a=>ACTS.includes(a)||by[a]).sort((a,b)=>(by[b]||0)-(by[a]||0)),mx=by[ty[0]]||1;
+ $('types').innerHTML=ty.map(a=>{const c=by[a]||0;return `<div class="${c?'':'z'}"><b>${c}</b><span>${esc(typeDay(a))}${c===1?'':'s'}</span><i style="width:${c/mx*100}%"></i><em>${c?ago(now-at[a]):'not yet'}</em></div>`}).join('');
+ $('sN').textContent=n;$('sG').textContent=`of 300 workout days, ${n<300?Math.floor(n/3):Math.round(n/3)}% complete`;
+ $('sP').textContent=started?sched:h;$('sPn').textContent=started?`${n} done, ${Math.round(exp)} planned by now.`+(diff&&pct?` That is ${pl(Math.abs(diff),'day')} ${diff>0?'in hand':'to catch up'}.`:''):p;
+ $('sB').style.width=Math.min(100,n/3)+'%';$('sM').style.left=exp/3+'%';$('sT').textContent=(need?`${pl(need,'day')} to go. `:'Goal reached. ')+'The yellow line marks where the plan expects you to be.';
+ $('sR').textContent=Math.max(0,rest);$('sRn').textContent=(missed>65?`All 65 are used, and you are ${pl(missed-65,'day')} over.`:`${missed} of 65 used. Every day that ends without a workout uses one.`)+(started&&!over&&!tl&&rest>0?` Skip today and you will have ${rest-1}.`:'');
+ $('rest').innerHTML=Array.from({length:65},(_,i)=>`<i class="${i<65-rest?'u':''}"></i>`).join('');
+ drawLog();if(peek===null){firstDraw?place(n):move(n);$('peek').value=n}if(ready)firstDraw=false};
+const line=e=>[(e.a||[]).join(', ')||'Workout',e.m?e.m+' min':'',e.e].filter(Boolean).join(' · ');
+const drawLog=()=>{const q=$('find').value.trim().toLowerCase(),all=keys().reverse().filter(k=>!q||(line(logs[k])+' '+(logs[k].n||'')+' '+nice(k)).toLowerCase().includes(q));
+ $('log').innerHTML=all.slice(0,lim).map(k=>`<li><button data-k="${k}"><b>${nice(k)}</b><span>${esc(line(logs[k]))}${logs[k].n?`<br><span class="note">${esc(logs[k].n)}</span>`:''}</span></button></li>`).join('')||`<li class="note" style="padding:12px 0">${q?'Nothing matches that search.':'No workouts yet. The first page is waiting.'}</li>`;
+ $('more').hidden=all.length<=lim;$('copy').hidden=!keys().length};
+const toast=(m,u)=>{$('tmsg').textContent=m;undo=u||null;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,7000)};
+const status=t=>$('status').textContent=t;
+const write=async(k,v)=>{if(busy||!ready)return false;busy=true;drawForm();try{const r=col.doc(k);await(v?r.set(v):r.delete());if(v)logs[k]=v;else delete logs[k];return true}catch(e){toast(e&&e.code==='quota_exceeded'?'Storage is full, so this was not saved.':'That did not save. Check your connection and try again.');return false}finally{busy=false;drawForm()}};
+const undoTo=(k,old)=>async()=>{if(await write(k,old||null)){draw();load(k);toast('Undone')}};
+const unpeek=()=>{peek=null;$('pk').textContent='where you are'};
+$('go').onclick=async()=>{const m=Math.round(+$('mins').value);if($('mins').value&&!(m>=1&&m<=1440))return toast('Minutes should be between 1 and 1440.');
+ const k=f.d;if(!k||num(k)<A||num(k)>Math.min(today(),Z))return toast('Pick a day in 2027, up to today.');
+ if(!f.a.length){$('acts').scrollIntoView({block:'center'});return toast('Pick a workout type first, such as chest or legs.')}
+ const old=logs[k],v={a:f.a,at:new Date().toISOString()};if(m)v.m=m;if(f.e)v.e=f.e;const t=$('memo').value.trim();if(t)v.n=t;
+ if(!await write(k,v))return;unpeek();month=+k.slice(5,7)-1;draw();load(k);const n=keys().length,p=PALS.find(q=>q[0]===n);
+ if(!old){party(n);$('scene').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+ toast(old?'Changes saved':p?(n===300?'Summit! The yeti salutes you':`Camp ${n}! The ${p[1].toLowerCase()} joins you`):`${typeDay(f.a[0])} number ${keys().filter(x=>(logs[x].a||[]).includes(f.a[0])).length} done. ${n} of 300`,undoTo(k,old))};
+$('del').onclick=async()=>{const k=f.d,old=logs[k];if(await write(k,null)){unpeek();draw();load(k);toast(nice(k)+' removed',undoTo(k,old))}};
+$('undo').onclick=()=>{const u=undo;$('toast').hidden=true;u&&u()};
+const pick=(box,fn)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)fn(b)});
+pick('acts',b=>{const a=b.textContent;f.a=f.a.includes(a)?f.a.filter(x=>x!==a):[...f.a,a];drawForm();$(b.id).focus()});
+const add=()=>{const v=$('own').value.trim().replace(/\s+/g,' ').replace(/ days?$/i,'');if(!v)return $('own').focus();const t=types().find(a=>a.toLowerCase()===v.toLowerCase())||v[0].toUpperCase()+v.slice(1);if(!mine.includes(t))mine.push(t);if(!f.a.includes(t))f.a=[...f.a,t];$('own').value='';drawForm()};
+$('add').onclick=add;$('own').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};
+const route=()=>{const sum=location.hash==='#summary';$('v-summary').hidden=!sum;$('v-climb').hidden=sum;$('t-climb').toggleAttribute('aria-current',false);$('t-summary').toggleAttribute('aria-current',false);$(sum?'t-summary':'t-climb').setAttribute('aria-current','page');scrollTo(0,0)};addEventListener('hashchange',route);route();
+pick('feel',b=>{f.e=f.e===b.textContent?'':b.textContent;drawForm();$(b.id).focus()});
+$('quick').innerHTML=[20,30,45,60].map(m=>`<button type="button" id="q-${m}" style="padding:0;flex:1">${m}</button>`).join('');
+pick('quick',b=>$('mins').value=b.textContent);
+$('day').onchange=()=>{if($('day').value)load($('day').value)};
+const open=b=>{load(b.dataset.k);$('panel').scrollIntoView({behavior:'smooth',block:'start'})};pick('days',open);pick('log',open);
+pick('bars',b=>{month=+b.id.slice(2);draw();$(b.id).focus()});
+$('peek').oninput=()=>{const n=+$('peek').value;cancelAnimationFrame(raf);if(n===keys().length)unpeek();else{peek=n;$('pk').textContent='day '+n}
+ place(n);$('count').textContent=n;$('where').textContent=peek===null?'of 300 workout days':'of 300, just a peek'};
+$('peek').onchange=()=>{if(peek!==null)$('scene').scrollIntoView({behavior:'smooth',block:'start'});clearTimeout($('peek').t);$('peek').t=setTimeout(()=>{if(peek!==null){unpeek();draw()}},6000)};
+$('find').oninput=()=>{lim=12;drawLog()};$('more').onclick=()=>{lim+=40;drawLog()};
+$('copy').onclick=async()=>{const c=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};try{await navigator.clipboard.writeText('Date,Workout types,Minutes,Effort,Note\n'+keys().map(k=>[k,(logs[k].a||[]).join('; '),logs[k].m,logs[k].e,logs[k].n].map(c).join(',')).join('\n'));toast('Copied. Paste it into any spreadsheet.')}catch{toast('Copying was blocked here.')}};
+const dflt=()=>kOf(Math.min(Math.max(today(),A),Z));
+const start=async d=>{load(dflt());month=+f.d.slice(5,7)-1;
+ if(d&&d.f&&d.f.d){f=d.f;$('day').value=f.d;$('mins').value=d.m;$('memo').value=d.n;$('own').value=d.own||'';month=d.month;drawForm()}
+ let dirty=!!(d&&d.dirty);$('panel').addEventListener('input',()=>dirty=true);$('panel').addEventListener('click',e=>{if(e.target.closest('.chips,#add'))dirty=true;if(e.target.closest('#go,#del'))dirty=false});
+ window.claude?.hot?.snapshot?.(()=>({f,m:$('mins').value,n:$('memo').value,month,dirty,own:$('own').value}));draw();
+ const roll=()=>{const n=today();if(n!==lastDay){const was=kOf(lastDay);lastDay=n;if(!dirty&&(f.d===was||n===A)){load(dflt());month=+f.d.slice(5,7)-1}else drawForm();draw();if(ready)hello()}};setInterval(roll,30000);document.addEventListener('visibilitychange',roll);
+ const hello=()=>status(today()<A?'Your logbook is ready. Come back on 1 January for step one.':'One workout on any day moves you one step.');
+ const no=()=>status('Your logbook can’t be opened here. Open this page on claude.ai while signed in.');
+ try{const [db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);const id=await user?.id();if(!db||!id)return no();
+ col=db.collection('data/users/'+id);const wait=setTimeout(()=>status('Still trying to reach your logbook…'),10000);
+ col.limit(1000).onSnapshot(s=>{const o={};s.docs.forEach(x=>{if(/^2027-\d\d-\d\d$/.test(x.id))o[x.id]={...x.data()}});
+  const fresh=!s.metadata.fromCache;if(fresh&&!ready){ready=true;clearTimeout(wait);hello()}
+  logs=o;draw();dirty||busy?drawForm():load(f.d)},()=>{clearTimeout(wait);ready=false;status('The connection to your logbook closed. Reopen this page to continue.');drawForm();draw()})}catch{no()}};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
